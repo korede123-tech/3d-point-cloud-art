@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Point Cloud Art Installation</title>
+    <meta name="description" content="Real-time interactive 3D point cloud art using MediaPipe and Three.js">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="canvas"></canvas>
+      <video id="webcam" autoplay playsinline></video>
+      <div id="loading">
+        <div class="loader"></div>
+        <p>Initializing MediaPipe...</p>
+      </div>
+      <div id="controls-hint">Press 'F' for fullscreen</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+  --bg-color: #000000;
+  --primary-color: #00ffff;
+  --secondary-color: #ff00ff;
+  --text-color: #ffffff;
+  --glow-color: rgba(0, 255, 255, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+}
+
+#webcam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 2rem 3rem;
+  border: 1px solid var(--primary-color);
+  box-shadow: 0 0 20px var(--glow-color);
+}
+
+#loading.hidden {
+  display: none;
+}
+
+#loading p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--primary-color);
+  text-transform: uppercase;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(0, 255, 255, 0.1);
+  border-top: 3px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#controls-hint {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--primary-color);
+  letter-spacing: 1px;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+#controls-hint:hover {
+  opacity: 1;
+}
+
+/* lil-gui custom styling */
+.lil-gui {
+  --background-color: rgba(0, 0, 0, 0.9) !important;
+  --text-color: #00ffff !important;
+  --title-background-color: rgba(0, 255, 255, 0.1) !important;
+  --title-text-color: #00ffff !important;
+  --widget-color: rgba(0, 255, 255, 0.2) !important;
+  --hover-color: rgba(0, 255, 255, 0.3) !important;
+  --focus-color: rgba(0, 255, 255, 0.4) !important;
+  --number-color: #ff00ff !important;
+  --string-color: #00ffff !important;
+  border: 1px solid var(--primary-color) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3) !important;
+}
+
+.lil-gui .title {
+  font-family: 'Courier New', monospace !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+}
+
+/* Fullscreen mode */
+body:-webkit-full-screen #canvas {
+  width: 100%;
+  height: 100%;
+}
+
+body:-moz-full-screen #canvas {
+  width: 100%;
+  height: 100%;
+}
+
+body:fullscreen #canvas {
+  width: 100%;
+  height: 100%;
+}
